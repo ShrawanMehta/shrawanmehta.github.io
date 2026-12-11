@@ -1,7 +1,5 @@
-
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -10,7 +8,7 @@
 <meta name="theme-color" content="#060914">
 <style>
 :root{
-  --bg:#060914;--bg2:#0b1022;--tx:#eef1fb;--mu:#9aa4c4;
+  --bg:#060914;--tx:#eef1fb;--mu:#9aa4c4;
   --a:#7c5cff;--b:#22d3ee;--c:#ff5fa2;
   --g:linear-gradient(135deg,#7c5cff,#22d3ee);
   --glass:rgba(255,255,255,.05);--line:rgba(255,255,255,.12);
@@ -18,44 +16,58 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:radial-gradient(1200px 700px at 80% -10%,#1a1450 0%,transparent 60%),radial-gradient(900px 600px at -10% 30%,#0a2a45 0%,transparent 55%),var(--bg);
-  color:var(--tx);font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.65;overflow-x:hidden}
+  color:var(--tx);font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Arabic","Noto Sans SC","Microsoft YaHei",Arial,sans-serif;line-height:1.65;overflow-x:hidden}
 #bg{position:fixed;inset:0;z-index:0;pointer-events:none}
 a{color:inherit;text-decoration:none}
+.grad{background:linear-gradient(90deg,#fff,#b9a9ff 45%,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
 
-/* NAV */
-nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:6px;padding:6px;
-  background:rgba(10,14,32,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;max-width:94vw;overflow-x:auto}
-nav a{padding:8px 16px;border-radius:999px;font-size:.88rem;color:var(--mu);white-space:nowrap;transition:.25s}
-nav a:hover,nav a.on{color:#fff;background:rgba(124,92,255,.25)}
+/* TOP BAR */
+.top{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;gap:14px;padding:10px 22px;
+  background:rgba(8,11,26,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--g);display:grid;place-items:center;font-style:normal;font-size:.85rem;box-shadow:0 8px 20px -6px rgba(124,92,255,.7)}
+.top nav{display:flex;gap:4px;margin-inline:auto;overflow-x:auto;scrollbar-width:none}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{padding:8px 15px;border-radius:999px;font-size:.88rem;color:var(--mu);white-space:nowrap;transition:.25s}
+.top nav a:hover,.top nav a.on{color:#fff;background:rgba(124,92,255,.25)}
+.tools{display:flex;align-items:center;gap:8px}
+.soc{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--glass);transition:.25s}
+.soc:hover{transform:translateY(-2px);background:var(--g);border-color:transparent}
+.soc svg{width:16px;height:16px;fill:#fff}
+.langbox{position:relative}
+.langbox select{appearance:none;-webkit-appearance:none;background:var(--glass);color:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 32px 8px 14px;font-size:.85rem;cursor:pointer;font-family:inherit}
+.langbox select option{background:#0b1022;color:#fff}
+.langbox::after{content:"▾";position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-52%);pointer-events:none;color:var(--mu);font-size:.8rem}
 
 /* HERO */
 .hero{position:relative;z-index:1;min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;
-  max-width:1200px;margin:0 auto;padding:120px 24px 60px}
-.eyebrow{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--glass);color:var(--b);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
-.hero h1{font-size:clamp(2.6rem,6vw,4.8rem);line-height:1.05;margin:18px 0 14px;letter-spacing:-.02em}
-.hero h1 span{background:linear-gradient(90deg,#fff,#b9a9ff 45%,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+  max-width:1200px;margin:0 auto;padding:130px 24px 60px}
+.eyebrow{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--glass);color:var(--b);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4.6rem);line-height:1.08;margin:18px 0 14px;letter-spacing:-.02em}
 .role{font-size:1.1rem;color:#cfd6f3;font-weight:600}
 .lead{color:var(--mu);max-width:560px;margin:14px 0 28px;font-size:1.05rem}
 .btn{display:inline-block;padding:13px 26px;border-radius:14px;font-weight:600;color:#fff;background:var(--g);margin:0 10px 10px 0;
   box-shadow:0 10px 30px -8px rgba(124,92,255,.6);transition:transform .25s,box-shadow .25s}
+[dir=rtl] .btn{margin:0 0 10px 10px}
 .btn:hover{transform:translateY(-3px);box-shadow:0 16px 36px -8px rgba(34,211,238,.55)}
 .btn.o{background:transparent;border:1px solid var(--line);box-shadow:none;backdrop-filter:blur(8px)}
 .btn.o:hover{background:var(--glass)}
 
-/* 3D PROFILE STAGE */
-.stage{perspective:1100px;display:flex;justify-content:center}
-.tilt3d{position:relative;width:min(380px,82vw);aspect-ratio:4/5;transform-style:preserve-3d;transition:transform .15s ease-out;will-change:transform}
+/* 3D PROFILE + GLOBE */
+.stage{position:relative;perspective:1100px;display:flex;justify-content:center;align-items:center}
+.stage canvas.gl{position:absolute;width:150%;aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%);z-index:0;pointer-events:none;opacity:.9}
+.tilt3d{position:relative;z-index:1;width:min(360px,78vw);aspect-ratio:4/5;transform-style:preserve-3d;transition:transform .15s ease-out;will-change:transform}
 .frame{position:absolute;inset:0;border-radius:28px;padding:3px;background:conic-gradient(from var(--ang,0deg),#7c5cff,#22d3ee,#ff5fa2,#7c5cff);
   animation:spin 8s linear infinite;box-shadow:0 40px 80px -20px rgba(124,92,255,.55)}
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
 @keyframes spin{to{--ang:360deg}}
 .frame .ph{width:100%;height:100%;object-fit:cover;border-radius:25px;display:block;background:#0b1022}
-.tilt3d .layer{position:absolute;transform-style:preserve-3d}
-.chip{padding:10px 16px;border-radius:16px;background:rgba(14,18,40,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+.layer{position:absolute;transform-style:preserve-3d}
+.chip{padding:10px 16px;border-radius:16px;background:rgba(14,18,40,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   border:1px solid var(--line);font-size:.85rem;font-weight:600;white-space:nowrap;box-shadow:0 20px 40px -15px rgba(0,0,0,.6)}
 .chip small{display:block;color:var(--mu);font-weight:500;font-size:.72rem}
-.c1{top:8%;left:-14%;transform:translateZ(90px);animation:fl 6s ease-in-out infinite}
-.c2{bottom:14%;right:-12%;transform:translateZ(120px);animation:fl 7s ease-in-out -2s infinite}
+.c1{top:8%;left:-16%;transform:translateZ(90px);animation:fl 6s ease-in-out infinite}
+.c2{bottom:14%;right:-14%;transform:translateZ(120px);animation:fl 7s ease-in-out -2s infinite}
 .c3{bottom:-4%;left:6%;transform:translateZ(70px);animation:fl 5.5s ease-in-out -1s infinite}
 @keyframes fl{50%{translate:0 -12px}}
 
@@ -68,7 +80,7 @@ nav a:hover,nav a.on{color:#fff;background:rgba(124,92,255,.25)}
 .glass{background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:30px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .glass p{color:var(--mu)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.stat{text-align:center;padding:22px 10px;border-radius:20px;background:var(--glass);border:1px solid var(--line)}
+.stat{text-align:center;padding:22px 10px;border-radius:20px;background:var(--glass);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
 .stat b{display:block;font-size:2rem;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat span{color:var(--mu);font-size:.82rem}
 
@@ -81,22 +93,36 @@ nav a:hover,nav a.on{color:#fff;background:rgba(124,92,255,.25)}
 .card .ic{width:54px;height:54px;display:grid;place-items:center;font-size:1.6rem;border-radius:16px;background:var(--g);margin-bottom:16px;transform:translateZ(40px);box-shadow:0 14px 28px -10px rgba(124,92,255,.7)}
 .card h3{font-size:1.18rem;margin-bottom:8px;transform:translateZ(28px)}
 .card p{color:var(--mu);font-size:.95rem;transform:translateZ(18px)}
-.card .num{position:absolute;right:18px;top:10px;font-size:3.2rem;font-weight:800;color:rgba(255,255,255,.05)}
+.card .num{position:absolute;inset-inline-end:18px;top:10px;font-size:3.2rem;font-weight:800;color:rgba(255,255,255,.05)}
+
+/* GLOBE SECTION */
+.globe-sec{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.globe-sec canvas{width:100%;max-width:520px;aspect-ratio:1;justify-self:center;cursor:grab;touch-action:pan-y}
+.globe-sec canvas:active{cursor:grabbing}
+.langs{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pill{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:#dfe5ff;font-size:.88rem;cursor:pointer;font-family:inherit;transition:.25s}
+.pill:hover{border-color:var(--b)}
+.pill.on{background:var(--g);border-color:transparent;color:#fff}
+.mini{color:var(--b);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-top:22px}
 
 .cta{text-align:center;padding:60px 30px;border-radius:32px;background:linear-gradient(135deg,rgba(124,92,255,.22),rgba(34,211,238,.14));border:1px solid var(--line)}
 .cta h2{margin-bottom:10px}
 .cta p{color:var(--mu);margin-bottom:24px}
 footer{position:relative;z-index:1;text-align:center;color:var(--mu);font-size:.85rem;padding:30px 20px 50px}
 
-/* REVEAL */
 .rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s}
 .rv.in{opacity:1;transform:none}
 
-@media(max-width:860px){
-  .hero{grid-template-columns:1fr;padding-top:100px;text-align:center}
+@media(max-width:900px){
+  .top{flex-wrap:wrap;padding:8px 14px;gap:8px}
+  .logo span{display:none}
+  .top nav{order:3;flex-basis:100%;justify-content:flex-start}
+  .tools{margin-inline-start:auto}
+  .hero{grid-template-columns:1fr;padding-top:150px;text-align:center}
   .lead{margin-inline:auto}
-  .about{grid-template-columns:1fr}
+  .about,.globe-sec{grid-template-columns:1fr}
   .c1{left:-4%}.c2{right:-4%}
+  .stage canvas.gl{width:120%}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -107,97 +133,286 @@ footer{position:relative;z-index:1;text-align:center;color:var(--mu);font-size:.
 <body>
 <canvas id="bg"></canvas>
 
-<nav>
-  <a href="#top" class="on">Home</a>
-  <a href="about.html">About</a>
-  <a href="#expertise">Expertise</a>
-  <a href="#articles">Articles</a>
-  <a href="contact.html">Contact</a>
-</nav>
-
-<header class="hero" id="top">
-  <div>
-    <span class="eyebrow">Supply Chain Compliance · AI · Education</span>
-    <h1>Hi, I'm <span>Shrawan Mehta</span></h1>
-    <p class="role">PLM &amp; SC Quality Manager &nbsp;|&nbsp; Educator &nbsp;|&nbsp; AI Enthusiast</p>
-    <p class="lead">Making AI simple and practical, helping professionals master Microsoft Copilot, and guiding careers in the age of cloud and AI.</p>
-    <a class="btn" href="contact.html">Connect With Me</a>
-    <a class="btn o" href="about.html">Learn More</a>
-  </div>
-
-  <div class="stage">
-    <div class="tilt3d" id="tilt">
-      <div class="frame"><img class="ph" src="IMG_1095.png" alt="Shrawan Mehta"></div>
-      <div class="layer chip c1">🤖 Artificial Intelligence<small>Practical &amp; hands-on</small></div>
-      <div class="layer chip c2">🧬 M.Sc. Biomedical Eng.<small>Universität zu Lübeck</small></div>
-      <div class="layer chip c3">🎓 Educator<small>Students &amp; professionals</small></div>
+<!-- TOP BAR: navigation, social media, language -->
+<header class="top">
+  <a class="logo" href="#top"><i>SM</i><span>Shrawan Mehta</span></a>
+  <nav>
+    <a href="#top" class="on" data-i18n="nav_home">Home</a>
+    <a href="about.html" data-i18n="nav_about">About</a>
+    <a href="#expertise" data-i18n="nav_exp">Expertise</a>
+    <a href="#articles" data-i18n="nav_art">Articles</a>
+    <a href="contact.html" data-i18n="nav_contact">Contact</a>
+  </nav>
+  <div class="tools">
+    <a class="soc" href="https://www.linkedin.com/in/shrawanmehta" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9.75h4V21H3zM9.75 9.75h3.8v1.54h.06c.53-1 1.84-2.04 3.78-2.04 4.04 0 4.79 2.66 4.79 6.12V21h-4v-4.97c0-1.19-.02-2.71-1.65-2.71-1.65 0-1.9 1.29-1.9 2.62V21h-4z"/></svg></a>
+    <a class="soc" href="https://x.com/shrawanmehta0" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.2 8.2L23.3 22h-6.6l-5.2-6.8L5.6 22H2.5l7.7-8.8L1.9 2h6.8l4.7 6.2zm-1.2 18h1.8L7.4 3.9H5.5z"/></svg></a>
+    <div class="langbox">
+      <select id="lang" aria-label="Language">
+        <option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option>
+        <option value="es">Español</option><option value="it">Italiano</option><option value="pt">Português</option>
+        <option value="hi">हिन्दी</option><option value="ne">नेपाली</option><option value="zh">中文</option><option value="ar">العربية</option>
+      </select>
     </div>
   </div>
 </header>
 
+<section class="hero" id="top">
+  <div>
+    <span class="eyebrow" data-i18n="eyebrow">Supply Chain Compliance · AI · Education</span>
+    <h1><span data-i18n="hi">Hi, I'm</span> <span class="grad">Shrawan Mehta</span></h1>
+    <p class="role" data-i18n="role">PLM &amp; SC Quality Manager | Educator | AI Enthusiast</p>
+    <p class="lead" data-i18n="lead">Making AI simple and practical, helping professionals master Microsoft Copilot, and guiding careers in the age of cloud and AI.</p>
+    <a class="btn" href="contact.html" data-i18n="btn_connect">Connect With Me</a>
+    <a class="btn o" href="about.html" data-i18n="btn_more">Learn More</a>
+  </div>
+
+  <div class="stage">
+    <canvas class="gl" id="g1"></canvas>
+    <div class="tilt3d" id="tilt">
+      <div class="frame"><img class="ph" src="IMG_1095.png" alt="Shrawan Mehta"></div>
+      <div class="layer chip c1"><span data-i18n="chip1">Artificial Intelligence</span><small data-i18n="chip1s">Practical &amp; hands-on</small></div>
+      <div class="layer chip c2"><span data-i18n="chip2">M.Sc. Biomedical Eng.</span><small>Universität zu Lübeck</small></div>
+      <div class="layer chip c3"><span data-i18n="chip3">Educator</span><small data-i18n="chip3s">Students &amp; professionals</small></div>
+    </div>
+  </div>
+</section>
+
 <section class="wrap" id="about">
   <div class="rv">
-    <h2><span>About Me</span></h2>
-    <p class="sub">Passionate about empowering people through technology and education.</p>
+    <h2><span data-i18n="about_t">About Me</span></h2>
+    <p class="sub" data-i18n="about_s">Passionate about empowering people through technology and education.</p>
   </div>
   <div class="about">
     <div class="glass rv">
-      <p>I am an educator, technology professional and AI enthusiast with a Master's degree in Biomedical Engineering (Universität zu Lübeck). I work as PLM &amp; SC Quality Manager at Medentika and help students, professionals and organisations use modern technology for productivity and innovation.</p>
-      <p style="margin-top:22px"><a class="btn" href="about.html">Read more</a></p>
+      <p data-i18n="about_p">I am an educator, technology professional and AI enthusiast with a Master's degree in Biomedical Engineering (Universität zu Lübeck). I work as PLM &amp; SC Quality Manager at Medentika and help students, professionals and organisations use modern technology for productivity and innovation.</p>
+      <p style="margin-top:22px"><a class="btn" href="about.html" data-i18n="readmore">Read more</a></p>
     </div>
     <div class="stats rv">
-      <div class="stat"><b>M.Sc.</b><span>Biomedical Engineering</span></div>
-      <div class="stat"><b>PLM</b><span>&amp; SC Quality</span></div>
-      <div class="stat"><b>AI</b><span>Copilot &amp; Cloud</span></div>
+      <div class="stat"><b>M.Sc.</b><span data-i18n="stat1">Biomedical Engineering</span></div>
+      <div class="stat"><b>PLM</b><span data-i18n="stat2">&amp; SC Quality</span></div>
+      <div class="stat"><b>AI</b><span data-i18n="stat3">Copilot &amp; Cloud</span></div>
     </div>
   </div>
 </section>
 
 <section class="wrap" id="expertise">
   <div class="rv">
-    <h2><span>Areas of Expertise</span></h2>
-    <p class="sub">Where I share knowledge and practical insights.</p>
+    <h2><span data-i18n="exp_t">Areas of Expertise</span></h2>
+    <p class="sub" data-i18n="exp_s">Where I share knowledge and practical insights.</p>
   </div>
   <div class="grid">
-    <div class="card rv"><span class="num">01</span><div class="ic">🤖</div><h3>Artificial Intelligence</h3><p>AI fundamentals, machine learning, generative AI and prompt engineering.</p></div>
-    <div class="card rv"><span class="num">02</span><div class="ic">✨</div><h3>Microsoft Copilot</h3><p>AI-driven workflows and smarter workplaces.</p></div>
-    <div class="card rv"><span class="num">03</span><div class="ic">☁️</div><h3>Cloud Computing</h3><p>Azure, cloud architecture, automation and digital transformation.</p></div>
-    <div class="card rv"><span class="num">04</span><div class="ic">🚀</div><h3>Career Growth</h3><p>Skills, certifications and personal branding.</p></div>
+    <div class="card rv"><span class="num">01</span><div class="ic">🤖</div><h3 data-i18n="c1t">Artificial Intelligence</h3><p data-i18n="c1d">AI fundamentals, machine learning, generative AI and prompt engineering.</p></div>
+    <div class="card rv"><span class="num">02</span><div class="ic">✨</div><h3>Microsoft Copilot</h3><p data-i18n="c2d">AI-driven workflows and smarter workplaces.</p></div>
+    <div class="card rv"><span class="num">03</span><div class="ic">☁️</div><h3 data-i18n="c3t">Cloud Computing</h3><p data-i18n="c3d">Azure, cloud architecture, automation and digital transformation.</p></div>
+    <div class="card rv"><span class="num">04</span><div class="ic">🚀</div><h3 data-i18n="c4t">Career Growth</h3><p data-i18n="c4d">Skills, certifications and personal branding.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="globe">
+  <div class="globe-sec">
+    <div class="rv">
+      <h2><span data-i18n="globe_t">A Global Perspective</span></h2>
+      <p class="sub" style="margin-bottom:0" data-i18n="globe_p">Technology and education connect people around the world.</p>
+      <p class="mini" data-i18n="lang_t">Available in 10 languages</p>
+      <div class="langs" id="pills"></div>
+    </div>
+    <canvas id="g2" class="rv"></canvas>
   </div>
 </section>
 
 <section class="wrap" id="articles">
   <div class="rv">
-    <h2><span>Latest Articles</span></h2>
-    <p class="sub">Knowledge sharing for a technology-driven world.</p>
+    <h2><span data-i18n="art_t">Latest Articles</span></h2>
+    <p class="sub" data-i18n="art_s">Knowledge sharing for a technology-driven world.</p>
   </div>
   <div class="grid">
-    <div class="card rv"><div class="ic">💡</div><h3>Getting Started with AI</h3><p>Fundamentals of AI, machine learning and generative technologies.</p></div>
-    <div class="card rv"><div class="ic">⚙️</div><h3>Microsoft Copilot for Productivity</h3><p>Automate daily tasks and improve collaboration.</p></div>
-    <div class="card rv"><div class="ic">📈</div><h3>Career Growth in the AI Era</h3><p>Skills, learning strategies and certifications that matter.</p></div>
+    <div class="card rv"><div class="ic">💡</div><h3 data-i18n="a1t">Getting Started with AI</h3><p data-i18n="a1d">Fundamentals of AI, machine learning and generative technologies.</p></div>
+    <div class="card rv"><div class="ic">⚙️</div><h3 data-i18n="a2t">Microsoft Copilot for Productivity</h3><p data-i18n="a2d">Automate daily tasks and improve collaboration.</p></div>
+    <div class="card rv"><div class="ic">📈</div><h3 data-i18n="a3t">Career Growth in the AI Era</h3><p data-i18n="a3d">Skills, learning strategies and certifications that matter.</p></div>
   </div>
-  <p class="rv" style="margin-top:30px"><a class="btn" href="https://x.com/shrawanmehta0" target="_blank" rel="noopener">Follow me on X</a></p>
+  <p class="rv" style="margin-top:30px"><a class="btn" href="https://x.com/shrawanmehta0" target="_blank" rel="noopener" data-i18n="follow">Follow me on X</a></p>
 </section>
 
 <section class="wrap">
   <div class="cta rv">
-    <h2><span>Let's build something together</span></h2>
-    <p>Questions about AI, Copilot or your next career step? I'd love to hear from you.</p>
-    <a class="btn" href="contact.html">Get in Touch</a>
+    <h2><span data-i18n="cta_t">Let's build something together</span></h2>
+    <p data-i18n="cta_p">Questions about AI, Copilot or your next career step? I'd love to hear from you.</p>
+    <a class="btn" href="contact.html" data-i18n="cta_b">Get in Touch</a>
   </div>
 </section>
 
-<footer>© <span id="yr"></span> Shrawan Mehta · shrawanmehta.com</footer>
+<footer>© <span id="yr"></span> Shrawan Mehta · shrawanmehta.com · <span data-i18n="foot">All rights reserved.</span></footer>
 
 <script>
+/* ================= TRANSLATIONS (10 languages) ================= */
+const T={
+en:{nav_home:"Home",nav_about:"About",nav_exp:"Expertise",nav_art:"Articles",nav_contact:"Contact",
+eyebrow:"Supply Chain Compliance · AI · Education",hi:"Hi, I'm",role:"PLM & SC Quality Manager | Educator | AI Enthusiast",
+lead:"Making AI simple and practical, helping professionals master Microsoft Copilot, and guiding careers in the age of cloud and AI.",
+btn_connect:"Connect With Me",btn_more:"Learn More",about_t:"About Me",about_s:"Passionate about empowering people through technology and education.",
+about_p:"I am an educator, technology professional and AI enthusiast with a Master's degree in Biomedical Engineering (Universität zu Lübeck). I work as PLM & SC Quality Manager at Medentika and help students, professionals and organisations use modern technology for productivity and innovation.",
+readmore:"Read more",chip1:"Artificial Intelligence",chip1s:"Practical & hands-on",chip2:"M.Sc. Biomedical Eng.",chip3:"Educator",chip3s:"Students & professionals",
+stat1:"Biomedical Engineering",stat2:"& SC Quality",stat3:"Copilot & Cloud",exp_t:"Areas of Expertise",exp_s:"Where I share knowledge and practical insights.",
+c1t:"Artificial Intelligence",c1d:"AI fundamentals, machine learning, generative AI and prompt engineering.",c2d:"AI-driven workflows and smarter workplaces.",
+c3t:"Cloud Computing",c3d:"Azure, cloud architecture, automation and digital transformation.",c4t:"Career Growth",c4d:"Skills, certifications and personal branding.",
+art_t:"Latest Articles",art_s:"Knowledge sharing for a technology-driven world.",a1t:"Getting Started with AI",a1d:"Fundamentals of AI, machine learning and generative technologies.",
+a2t:"Microsoft Copilot for Productivity",a2d:"Automate daily tasks and improve collaboration.",a3t:"Career Growth in the AI Era",a3d:"Skills, learning strategies and certifications that matter.",
+follow:"Follow me on X",globe_t:"A Global Perspective",globe_p:"Technology and education connect people around the world.",lang_t:"Available in 10 languages",
+cta_t:"Let's build something together",cta_p:"Questions about AI, Copilot or your next career step? I'd love to hear from you.",cta_b:"Get in Touch",foot:"All rights reserved."},
+
+de:{nav_home:"Start",nav_about:"Über mich",nav_exp:"Expertise",nav_art:"Artikel",nav_contact:"Kontakt",
+eyebrow:"Supply-Chain-Compliance · KI · Bildung",hi:"Hallo, ich bin",role:"PLM- & SC-Qualitätsmanager | Dozent | KI-Enthusiast",
+lead:"KI einfach und praxisnah machen, Fachkräfte beim Einstieg in Microsoft Copilot unterstützen und Karrieren im Zeitalter von Cloud und KI begleiten.",
+btn_connect:"Kontakt aufnehmen",btn_more:"Mehr erfahren",about_t:"Über mich",about_s:"Leidenschaftlich dabei, Menschen durch Technologie und Bildung zu stärken.",
+about_p:"Ich bin Pädagoge, Technologieprofi und KI-Enthusiast mit einem Master in Biomedizinischer Technik (Universität zu Lübeck). Als PLM- & SC-Qualitätsmanager bei Medentika unterstütze ich Studierende, Fachkräfte und Organisationen dabei, moderne Technologie für Produktivität und Innovation zu nutzen.",
+readmore:"Mehr lesen",chip1:"Künstliche Intelligenz",chip1s:"Praxisnah & anwendbar",chip2:"M.Sc. Biomed. Technik",chip3:"Pädagoge",chip3s:"Studierende & Fachkräfte",
+stat1:"Biomedizinische Technik",stat2:"& SC-Qualität",stat3:"Copilot & Cloud",exp_t:"Kompetenzbereiche",exp_s:"Hier teile ich Wissen und praktische Einblicke.",
+c1t:"Künstliche Intelligenz",c1d:"Grundlagen der KI, maschinelles Lernen, generative KI und Prompt Engineering.",c2d:"KI-gestützte Arbeitsabläufe und intelligentere Arbeitsplätze.",
+c3t:"Cloud Computing",c3d:"Azure, Cloud-Architektur, Automatisierung und digitale Transformation.",c4t:"Karriereentwicklung",c4d:"Kompetenzen, Zertifizierungen und Personal Branding.",
+art_t:"Neueste Artikel",art_s:"Wissen teilen für eine technologiegetriebene Welt.",a1t:"Einstieg in die KI",a1d:"Grundlagen von KI, maschinellem Lernen und generativen Technologien.",
+a2t:"Microsoft Copilot für mehr Produktivität",a2d:"Alltagsaufgaben automatisieren und die Zusammenarbeit verbessern.",a3t:"Karriere im KI-Zeitalter",a3d:"Kompetenzen, Lernstrategien und Zertifizierungen, die zählen.",
+follow:"Folge mir auf X",globe_t:"Globale Perspektive",globe_p:"Technologie und Bildung verbinden Menschen auf der ganzen Welt.",lang_t:"In 10 Sprachen verfügbar",
+cta_t:"Lass uns gemeinsam etwas aufbauen",cta_p:"Fragen zu KI, Copilot oder deinem nächsten Karriereschritt? Ich freue mich auf deine Nachricht.",cta_b:"Kontakt aufnehmen",foot:"Alle Rechte vorbehalten."},
+
+fr:{nav_home:"Accueil",nav_about:"À propos",nav_exp:"Expertise",nav_art:"Articles",nav_contact:"Contact",
+eyebrow:"Conformité de la chaîne d'approvisionnement · IA · Formation",hi:"Bonjour, je suis",role:"Responsable Qualité PLM & SC | Formateur | Passionné d'IA",
+lead:"Rendre l'IA simple et pratique, aider les professionnels à maîtriser Microsoft Copilot et accompagner les carrières à l'ère du cloud et de l'IA.",
+btn_connect:"Me contacter",btn_more:"En savoir plus",about_t:"À propos de moi",about_s:"Passionné par l'idée de donner du pouvoir d'agir aux gens grâce à la technologie et à l'éducation.",
+about_p:"Je suis formateur, professionnel de la technologie et passionné d'IA, titulaire d'un master en ingénierie biomédicale (Universität zu Lübeck). Je travaille comme Responsable Qualité PLM & SC chez Medentika et j'aide étudiants, professionnels et organisations à utiliser les technologies modernes pour la productivité et l'innovation.",
+readmore:"Lire la suite",chip1:"Intelligence artificielle",chip1s:"Concret et pratique",chip2:"M.Sc. Ing. biomédicale",chip3:"Formateur",chip3s:"Étudiants et professionnels",
+stat1:"Ingénierie biomédicale",stat2:"& Qualité SC",stat3:"Copilot & Cloud",exp_t:"Domaines d'expertise",exp_s:"Là où je partage savoir-faire et idées pratiques.",
+c1t:"Intelligence artificielle",c1d:"Fondamentaux de l'IA, apprentissage automatique, IA générative et ingénierie de prompts.",c2d:"Des flux de travail pilotés par l'IA et des lieux de travail plus intelligents.",
+c3t:"Cloud Computing",c3d:"Azure, architecture cloud, automatisation et transformation numérique.",c4t:"Évolution de carrière",c4d:"Compétences, certifications et marque personnelle.",
+art_t:"Derniers articles",art_s:"Partager le savoir pour un monde piloté par la technologie.",a1t:"Débuter avec l'IA",a1d:"Les bases de l'IA, de l'apprentissage automatique et des technologies génératives.",
+a2t:"Microsoft Copilot pour la productivité",a2d:"Automatisez les tâches quotidiennes et améliorez la collaboration.",a3t:"Évoluer dans sa carrière à l'ère de l'IA",a3d:"Les compétences, stratégies d'apprentissage et certifications qui comptent.",
+follow:"Suivez-moi sur X",globe_t:"Une vision mondiale",globe_p:"La technologie et l'éducation rapprochent les gens partout dans le monde.",lang_t:"Disponible en 10 langues",
+cta_t:"Construisons quelque chose ensemble",cta_p:"Des questions sur l'IA, Copilot ou votre prochaine étape de carrière ? J'aimerais vous lire.",cta_b:"Me contacter",foot:"Tous droits réservés."},
+
+es:{nav_home:"Inicio",nav_about:"Sobre mí",nav_exp:"Experiencia",nav_art:"Artículos",nav_contact:"Contacto",
+eyebrow:"Cumplimiento de la cadena de suministro · IA · Educación",hi:"Hola, soy",role:"Responsable de Calidad PLM y SC | Educador | Entusiasta de la IA",
+lead:"Hacer que la IA sea sencilla y práctica, ayudar a los profesionales a dominar Microsoft Copilot y orientar carreras en la era de la nube y la IA.",
+btn_connect:"Conecta conmigo",btn_more:"Saber más",about_t:"Sobre mí",about_s:"Apasionado por empoderar a las personas mediante la tecnología y la educación.",
+about_p:"Soy educador, profesional de la tecnología y entusiasta de la IA, con un máster en Ingeniería Biomédica (Universität zu Lübeck). Trabajo como Responsable de Calidad PLM y SC en Medentika y ayudo a estudiantes, profesionales y organizaciones a usar la tecnología moderna para la productividad y la innovación.",
+readmore:"Leer más",chip1:"Inteligencia artificial",chip1s:"Práctico y aplicado",chip2:"M.Sc. Ing. Biomédica",chip3:"Educador",chip3s:"Estudiantes y profesionales",
+stat1:"Ingeniería Biomédica",stat2:"y Calidad SC",stat3:"Copilot y Nube",exp_t:"Áreas de especialización",exp_s:"Donde comparto conocimientos y reflexiones prácticas.",
+c1t:"Inteligencia artificial",c1d:"Fundamentos de IA, aprendizaje automático, IA generativa e ingeniería de prompts.",c2d:"Flujos de trabajo impulsados por IA y lugares de trabajo más inteligentes.",
+c3t:"Computación en la nube",c3d:"Azure, arquitectura en la nube, automatización y transformación digital.",c4t:"Desarrollo profesional",c4d:"Habilidades, certificaciones y marca personal.",
+art_t:"Últimos artículos",art_s:"Compartir conocimiento para un mundo impulsado por la tecnología.",a1t:"Primeros pasos con la IA",a1d:"Fundamentos de la IA, el aprendizaje automático y las tecnologías generativas.",
+a2t:"Microsoft Copilot para la productividad",a2d:"Automatiza tareas diarias y mejora la colaboración.",a3t:"Crecimiento profesional en la era de la IA",a3d:"Habilidades, estrategias de aprendizaje y certificaciones que importan.",
+follow:"Sígueme en X",globe_t:"Una perspectiva global",globe_p:"La tecnología y la educación conectan a personas de todo el mundo.",lang_t:"Disponible en 10 idiomas",
+cta_t:"Construyamos algo juntos",cta_p:"¿Preguntas sobre IA, Copilot o tu próximo paso profesional? Me encantaría saber de ti.",cta_b:"Ponte en contacto",foot:"Todos los derechos reservados."},
+
+it:{nav_home:"Home",nav_about:"Chi sono",nav_exp:"Competenze",nav_art:"Articoli",nav_contact:"Contatti",
+eyebrow:"Compliance della supply chain · IA · Formazione",hi:"Ciao, sono",role:"PLM & SC Quality Manager | Formatore | Appassionato di IA",
+lead:"Rendere l'IA semplice e pratica, aiutare i professionisti a padroneggiare Microsoft Copilot e guidare le carriere nell'era del cloud e dell'IA.",
+btn_connect:"Mettiti in contatto",btn_more:"Scopri di più",about_t:"Chi sono",about_s:"Appassionato di dare potere alle persone attraverso tecnologia e formazione.",
+about_p:"Sono un formatore, professionista della tecnologia e appassionato di IA, con una laurea magistrale in Ingegneria Biomedica (Universität zu Lübeck). Lavoro come PLM & SC Quality Manager presso Medentika e aiuto studenti, professionisti e organizzazioni a usare la tecnologia moderna per produttività e innovazione.",
+readmore:"Leggi di più",chip1:"Intelligenza artificiale",chip1s:"Pratico e concreto",chip2:"M.Sc. Ing. Biomedica",chip3:"Formatore",chip3s:"Studenti e professionisti",
+stat1:"Ingegneria Biomedica",stat2:"& SC Quality",stat3:"Copilot e Cloud",exp_t:"Aree di competenza",exp_s:"Dove condivido conoscenze e spunti pratici.",
+c1t:"Intelligenza artificiale",c1d:"Fondamenti di IA, machine learning, IA generativa e prompt engineering.",c2d:"Flussi di lavoro basati sull'IA e luoghi di lavoro più intelligenti.",
+c3t:"Cloud Computing",c3d:"Azure, architettura cloud, automazione e trasformazione digitale.",c4t:"Crescita professionale",c4d:"Competenze, certificazioni e personal branding.",
+art_t:"Ultimi articoli",art_s:"Condividere conoscenza per un mondo guidato dalla tecnologia.",a1t:"Iniziare con l'IA",a1d:"Fondamenti di IA, machine learning e tecnologie generative.",
+a2t:"Microsoft Copilot per la produttività",a2d:"Automatizza le attività quotidiane e migliora la collaborazione.",a3t:"Crescita professionale nell'era dell'IA",a3d:"Competenze, strategie di apprendimento e certificazioni che contano.",
+follow:"Seguimi su X",globe_t:"Una prospettiva globale",globe_p:"Tecnologia e formazione connettono le persone in tutto il mondo.",lang_t:"Disponibile in 10 lingue",
+cta_t:"Costruiamo qualcosa insieme",cta_p:"Domande su IA, Copilot o sul tuo prossimo passo di carriera? Scrivimi.",cta_b:"Contattami",foot:"Tutti i diritti riservati."},
+
+pt:{nav_home:"Início",nav_about:"Sobre mim",nav_exp:"Especialidades",nav_art:"Artigos",nav_contact:"Contacto",
+eyebrow:"Conformidade da cadeia de abastecimento · IA · Educação",hi:"Olá, eu sou",role:"Gestor de Qualidade PLM e SC | Educador | Entusiasta de IA",
+lead:"Tornar a IA simples e prática, ajudar profissionais a dominar o Microsoft Copilot e orientar carreiras na era da nuvem e da IA.",
+btn_connect:"Fale comigo",btn_more:"Saiba mais",about_t:"Sobre mim",about_s:"Apaixonado por capacitar pessoas através da tecnologia e da educação.",
+about_p:"Sou educador, profissional de tecnologia e entusiasta de IA, com mestrado em Engenharia Biomédica (Universität zu Lübeck). Trabalho como Gestor de Qualidade PLM e SC na Medentika e ajudo estudantes, profissionais e organizações a usar a tecnologia moderna para produtividade e inovação.",
+readmore:"Ler mais",chip1:"Inteligência artificial",chip1s:"Prático e aplicado",chip2:"M.Sc. Eng. Biomédica",chip3:"Educador",chip3s:"Estudantes e profissionais",
+stat1:"Engenharia Biomédica",stat2:"e Qualidade SC",stat3:"Copilot e Nuvem",exp_t:"Áreas de especialização",exp_s:"Onde partilho conhecimento e ideias práticas.",
+c1t:"Inteligência artificial",c1d:"Fundamentos de IA, aprendizagem automática, IA generativa e engenharia de prompts.",c2d:"Fluxos de trabalho com IA e locais de trabalho mais inteligentes.",
+c3t:"Computação em nuvem",c3d:"Azure, arquitetura de nuvem, automação e transformação digital.",c4t:"Crescimento de carreira",c4d:"Competências, certificações e marca pessoal.",
+art_t:"Últimos artigos",art_s:"Partilhar conhecimento para um mundo movido pela tecnologia.",a1t:"Primeiros passos com IA",a1d:"Fundamentos de IA, aprendizagem automática e tecnologias generativas.",
+a2t:"Microsoft Copilot para produtividade",a2d:"Automatize tarefas diárias e melhore a colaboração.",a3t:"Crescimento de carreira na era da IA",a3d:"Competências, estratégias de aprendizagem e certificações que contam.",
+follow:"Siga-me no X",globe_t:"Uma perspetiva global",globe_p:"A tecnologia e a educação ligam pessoas em todo o mundo.",lang_t:"Disponível em 10 idiomas",
+cta_t:"Vamos construir algo juntos",cta_p:"Dúvidas sobre IA, Copilot ou o seu próximo passo na carreira? Terei todo o gosto em ouvi-lo.",cta_b:"Entrar em contacto",foot:"Todos os direitos reservados."},
+
+hi:{nav_home:"होम",nav_about:"मेरे बारे में",nav_exp:"विशेषज्ञता",nav_art:"लेख",nav_contact:"संपर्क",
+eyebrow:"सप्लाई चेन अनुपालन · एआई · शिक्षा",hi:"नमस्ते, मैं हूँ",role:"PLM और SC क्वालिटी मैनेजर | शिक्षक | एआई प्रेमी",
+lead:"एआई को सरल और व्यावहारिक बनाना, पेशेवरों को Microsoft Copilot में निपुण होने में मदद करना और क्लाउड व एआई के युग में करियर का मार्गदर्शन करना।",
+btn_connect:"मुझसे जुड़ें",btn_more:"और जानें",about_t:"मेरे बारे में",about_s:"तकनीक और शिक्षा के माध्यम से लोगों को सशक्त बनाने के लिए समर्पित।",
+about_p:"मैं एक शिक्षक, टेक्नोलॉजी प्रोफेशनल और एआई प्रेमी हूँ, जिसने बायोमेडिकल इंजीनियरिंग (Universität zu Lübeck) में मास्टर डिग्री हासिल की है। मैं Medentika में PLM और SC क्वालिटी मैनेजर के रूप में काम करता हूँ और छात्रों, पेशेवरों व संस्थानों को उत्पादकता और नवाचार के लिए आधुनिक तकनीक का उपयोग करने में मदद करता हूँ।",
+readmore:"और पढ़ें",chip1:"कृत्रिम बुद्धिमत्ता",chip1s:"व्यावहारिक और उपयोगी",chip2:"M.Sc. बायोमेडिकल इंजी.",chip3:"शिक्षक",chip3s:"छात्र और पेशेवर",
+stat1:"बायोमेडिकल इंजीनियरिंग",stat2:"और SC क्वालिटी",stat3:"Copilot और क्लाउड",exp_t:"विशेषज्ञता के क्षेत्र",exp_s:"जहाँ मैं ज्ञान और व्यावहारिक अंतर्दृष्टि साझा करता हूँ।",
+c1t:"कृत्रिम बुद्धिमत्ता",c1d:"एआई के मूल सिद्धांत, मशीन लर्निंग, जनरेटिव एआई और प्रॉम्प्ट इंजीनियरिंग।",c2d:"एआई-संचालित कार्यप्रवाह और स्मार्ट कार्यस्थल।",
+c3t:"क्लाउड कंप्यूटिंग",c3d:"Azure, क्लाउड आर्किटेक्चर, ऑटोमेशन और डिजिटल परिवर्तन।",c4t:"करियर विकास",c4d:"कौशल, प्रमाणपत्र और व्यक्तिगत ब्रांडिंग।",
+art_t:"नवीनतम लेख",art_s:"तकनीक-संचालित दुनिया के लिए ज्ञान साझा करना।",a1t:"एआई के साथ शुरुआत",a1d:"एआई, मशीन लर्निंग और जनरेटिव तकनीकों के बुनियादी सिद्धांत।",
+a2t:"उत्पादकता के लिए Microsoft Copilot",a2d:"रोज़मर्रा के काम स्वचालित करें और सहयोग बेहतर बनाएँ।",a3t:"एआई युग में करियर विकास",a3d:"वे कौशल, सीखने की रणनीतियाँ और प्रमाणपत्र जो मायने रखते हैं।",
+follow:"X पर मुझे फ़ॉलो करें",globe_t:"वैश्विक दृष्टिकोण",globe_p:"तकनीक और शिक्षा दुनिया भर के लोगों को जोड़ती है।",lang_t:"10 भाषाओं में उपलब्ध",
+cta_t:"आइए मिलकर कुछ बनाएँ",cta_p:"एआई, Copilot या अपने अगले करियर कदम के बारे में सवाल हैं? मुझे आपसे सुनकर खुशी होगी।",cta_b:"संपर्क करें",foot:"सर्वाधिकार सुरक्षित।"},
+
+ne:{nav_home:"गृहपृष्ठ",nav_about:"मेरो बारेमा",nav_exp:"विशेषज्ञता",nav_art:"लेखहरू",nav_contact:"सम्पर्क",
+eyebrow:"सप्लाई चेन अनुपालन · एआई · शिक्षा",hi:"नमस्ते, म हुँ",role:"PLM र SC क्वालिटी म्यानेजर | शिक्षक | एआई उत्साही",
+lead:"एआईलाई सरल र व्यावहारिक बनाउने, पेशेवरहरूलाई Microsoft Copilot मा दक्ष हुन मद्दत गर्ने र क्लाउड तथा एआईको युगमा करियरको मार्गदर्शन गर्ने।",
+btn_connect:"मसँग जोडिनुहोस्",btn_more:"थप जान्नुहोस्",about_t:"मेरो बारेमा",about_s:"प्रविधि र शिक्षाद्वारा मानिसहरूलाई सशक्त बनाउन समर्पित।",
+about_p:"म एक शिक्षक, प्रविधि पेशेवर र एआई उत्साही हुँ, जसले बायोमेडिकल इन्जिनियरिङ (Universität zu Lübeck) मा मास्टर डिग्री हासिल गरेको छ। म Medentika मा PLM र SC क्वालिटी म्यानेजरको रूपमा काम गर्छु र विद्यार्थी, पेशेवर तथा संस्थाहरूलाई उत्पादकत्व र नवप्रवर्तनका लागि आधुनिक प्रविधि प्रयोग गर्न मद्दत गर्छु।",
+readmore:"थप पढ्नुहोस्",chip1:"कृत्रिम बुद्धिमत्ता",chip1s:"व्यावहारिक र उपयोगी",chip2:"M.Sc. बायोमेडिकल इन्जि.",chip3:"शिक्षक",chip3s:"विद्यार्थी र पेशेवर",
+stat1:"बायोमेडिकल इन्जिनियरिङ",stat2:"र SC क्वालिटी",stat3:"Copilot र क्लाउड",exp_t:"विशेषज्ञताका क्षेत्रहरू",exp_s:"जहाँ म ज्ञान र व्यावहारिक अन्तर्दृष्टि बाँड्छु।",
+c1t:"कृत्रिम बुद्धिमत्ता",c1d:"एआईका आधारभूत कुरा, मेसिन लर्निङ, जेनेरेटिभ एआई र प्रम्प्ट इन्जिनियरिङ।",c2d:"एआई-सञ्चालित कार्यप्रवाह र स्मार्ट कार्यस्थल।",
+c3t:"क्लाउड कम्प्युटिङ",c3d:"Azure, क्लाउड आर्किटेक्चर, स्वचालन र डिजिटल रूपान्तरण।",c4t:"करियर विकास",c4d:"सीप, प्रमाणपत्र र व्यक्तिगत ब्रान्डिङ।",
+art_t:"पछिल्ला लेखहरू",art_s:"प्रविधिले सञ्चालित संसारका लागि ज्ञान बाँड्दै।",a1t:"एआईसँग सुरुवात",a1d:"एआई, मेसिन लर्निङ र जेनेरेटिभ प्रविधिका आधारभूत कुरा।",
+a2t:"उत्पादकत्वका लागि Microsoft Copilot",a2d:"दैनिक कामहरू स्वचालित गर्नुहोस् र सहकार्य सुधार्नुहोस्।",a3t:"एआई युगमा करियर विकास",a3d:"महत्त्वपूर्ण सीप, सिकाइ रणनीति र प्रमाणपत्रहरू।",
+follow:"X मा मलाई फलो गर्नुहोस्",globe_t:"विश्वव्यापी दृष्टिकोण",globe_p:"प्रविधि र शिक्षाले विश्वभरका मानिसहरूलाई जोड्छ।",lang_t:"१० भाषामा उपलब्ध",
+cta_t:"मिलेर केही निर्माण गरौं",cta_p:"एआई, Copilot वा तपाईंको अर्को करियर कदमबारे प्रश्न छन्? तपाईंको कुरा सुन्न पाउँदा खुसी हुनेछु।",cta_b:"सम्पर्क गर्नुहोस्",foot:"सर्वाधिकार सुरक्षित।"},
+
+zh:{nav_home:"首页",nav_about:"关于我",nav_exp:"专业领域",nav_art:"文章",nav_contact:"联系",
+eyebrow:"供应链合规 · 人工智能 · 教育",hi:"你好，我是",role:"PLM 与供应链质量经理 | 教育者 | AI 爱好者",
+lead:"让 AI 简单实用，帮助专业人士掌握 Microsoft Copilot，并在云与 AI 时代为职业发展提供指引。",
+btn_connect:"联系我",btn_more:"了解更多",about_t:"关于我",about_s:"热衷于通过技术和教育赋能他人。",
+about_p:"我是一名教育者、技术专业人士和 AI 爱好者，拥有生物医学工程硕士学位（Universität zu Lübeck）。我在 Medentika 担任 PLM 与供应链质量经理，帮助学生、专业人士和组织利用现代技术提升效率、推动创新。",
+readmore:"阅读更多",chip1:"人工智能",chip1s:"实用落地",chip2:"生物医学工程硕士",chip3:"教育者",chip3s:"学生与专业人士",
+stat1:"生物医学工程",stat2:"与供应链质量",stat3:"Copilot 与云",exp_t:"专业领域",exp_s:"在这里分享知识与实践洞见。",
+c1t:"人工智能",c1d:"AI 基础、机器学习、生成式 AI 与提示词工程。",c2d:"AI 驱动的工作流程与更智能的工作场所。",
+c3t:"云计算",c3d:"Azure、云架构、自动化与数字化转型。",c4t:"职业发展",c4d:"技能、认证与个人品牌。",
+art_t:"最新文章",art_s:"为科技驱动的世界分享知识。",a1t:"AI 入门",a1d:"AI、机器学习与生成式技术的基础知识。",
+a2t:"用 Microsoft Copilot 提升效率",a2d:"自动化日常任务，改善协作。",a3t:"AI 时代的职业发展",a3d:"真正重要的技能、学习策略与认证。",
+follow:"在 X 上关注我",globe_t:"全球视野",globe_p:"技术与教育连接着世界各地的人们。",lang_t:"支持 10 种语言",
+cta_t:"让我们一起创造",cta_p:"对 AI、Copilot 或下一步职业发展有疑问？期待收到你的来信。",cta_b:"联系我",foot:"版权所有。"},
+
+ar:{nav_home:"الرئيسية",nav_about:"نبذة عني",nav_exp:"الخبرات",nav_art:"المقالات",nav_contact:"اتصل بي",
+eyebrow:"الامتثال في سلسلة التوريد · الذكاء الاصطناعي · التعليم",hi:"مرحباً، أنا",role:"مدير جودة PLM وسلسلة التوريد | مُعلِّم | شغوف بالذكاء الاصطناعي",
+lead:"جعل الذكاء الاصطناعي بسيطاً وعملياً، ومساعدة المحترفين على إتقان Microsoft Copilot، وتوجيه المسارات المهنية في عصر السحابة والذكاء الاصطناعي.",
+btn_connect:"تواصل معي",btn_more:"اعرف المزيد",about_t:"نبذة عني",about_s:"شغوف بتمكين الناس من خلال التكنولوجيا والتعليم.",
+about_p:"أنا مُعلِّم ومتخصص في التكنولوجيا وشغوف بالذكاء الاصطناعي، وأحمل درجة الماجستير في الهندسة الطبية الحيوية (Universität zu Lübeck). أعمل مدير جودة PLM وسلسلة التوريد في Medentika، وأساعد الطلاب والمحترفين والمؤسسات على استخدام التكنولوجيا الحديثة لتعزيز الإنتاجية والابتكار.",
+readmore:"اقرأ المزيد",chip1:"الذكاء الاصطناعي",chip1s:"عملي وتطبيقي",chip2:"ماجستير الهندسة الطبية الحيوية",chip3:"مُعلِّم",chip3s:"طلاب ومحترفون",
+stat1:"الهندسة الطبية الحيوية",stat2:"وجودة سلسلة التوريد",stat3:"Copilot والسحابة",exp_t:"مجالات الخبرة",exp_s:"حيث أشارك المعرفة والأفكار العملية.",
+c1t:"الذكاء الاصطناعي",c1d:"أساسيات الذكاء الاصطناعي، تعلّم الآلة، الذكاء الاصطناعي التوليدي وهندسة الأوامر.",c2d:"سير عمل مدعوم بالذكاء الاصطناعي وأماكن عمل أكثر ذكاءً.",
+c3t:"الحوسبة السحابية",c3d:"Azure وهندسة السحابة والأتمتة والتحول الرقمي.",c4t:"التطور المهني",c4d:"المهارات والشهادات والعلامة الشخصية.",
+art_t:"أحدث المقالات",art_s:"مشاركة المعرفة من أجل عالم تقوده التكنولوجيا.",a1t:"البدء مع الذكاء الاصطناعي",a1d:"أساسيات الذكاء الاصطناعي وتعلّم الآلة والتقنيات التوليدية.",
+a2t:"Microsoft Copilot لزيادة الإنتاجية",a2d:"أتمتة المهام اليومية وتحسين التعاون.",a3t:"التطور المهني في عصر الذكاء الاصطناعي",a3d:"المهارات واستراتيجيات التعلم والشهادات المهمة.",
+follow:"تابعني على X",globe_t:"منظور عالمي",globe_p:"التكنولوجيا والتعليم تربطان الناس حول العالم.",lang_t:"متوفر بـ 10 لغات",
+cta_t:"لنبنِ شيئاً معاً",cta_p:"أسئلة حول الذكاء الاصطناعي أو Copilot أو خطوتك المهنية القادمة؟ يسعدني أن أسمع منك.",cta_b:"ابدأ التواصل",foot:"جميع الحقوق محفوظة."}
+};
+const NAMES={en:"English",de:"Deutsch",fr:"Français",es:"Español",it:"Italiano",pt:"Português",hi:"हिन्दी",ne:"नेपाली",zh:"中文",ar:"العربية"};
+const sel=document.getElementById('lang'),pills=document.getElementById('pills');
+
+function setLang(l){
+  if(!T[l])l='en';
+  const d=T[l];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const v=d[el.dataset.i18n];if(v!==undefined)el.textContent=v});
+  document.documentElement.lang=l;
+  document.documentElement.dir=(l==='ar')?'rtl':'ltr';
+  document.title=d.nav_home+' - Shrawan Mehta';
+  sel.value=l;
+  pills.querySelectorAll('.pill').forEach(p=>p.classList.toggle('on',p.dataset.l===l));
+  try{localStorage.setItem('sm_lang',l)}catch(e){}
+}
+Object.keys(NAMES).forEach(k=>{const b=document.createElement('button');b.className='pill';b.dataset.l=k;b.textContent=NAMES[k];b.onclick=()=>setLang(k);pills.appendChild(b)});
+sel.addEventListener('change',()=>setLang(sel.value));
+window.setLang=setLang;
+let saved='en';try{saved=localStorage.getItem('sm_lang')||'en'}catch(e){}
+setLang(saved);
 document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* ================= EFFECTS ================= */
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-/* Scroll reveal */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
 
-/* 3D tilt (profile + cards) */
 function tilt(el,max,scale){
   el.addEventListener('pointermove',e=>{
     if(reduce||e.pointerType==='touch')return;
@@ -207,42 +422,99 @@ function tilt(el,max,scale){
   });
   el.addEventListener('pointerleave',()=>{el.style.transform=''});
 }
-tilt(document.getElementById('tilt'),14,1.02);
+tilt(document.getElementById('tilt'),12,1.02);
 document.querySelectorAll('.card').forEach(c=>tilt(c,9,1.03));
 
-/* Nav highlight */
-const secs=[...document.querySelectorAll('section[id],header[id]')],links=[...document.querySelectorAll('nav a[href^="#"]')];
+const secs=[...document.querySelectorAll('section[id]')],links=[...document.querySelectorAll('.top nav a[href^="#"]')];
 addEventListener('scroll',()=>{
-  let cur='top';secs.forEach(s=>{if(scrollY>=s.offsetTop-200)cur=s.id});
+  let cur='top';secs.forEach(s=>{if(scrollY>=s.offsetTop-220)cur=s.id});
+  if(cur==='about'||cur==='globe')cur='top';
   links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
 },{passive:true});
 
-/* Particle network background */
+/* Particle background */
 (()=>{
   const cv=document.getElementById('bg'),ctx=cv.getContext('2d');
-  let w,h,pts=[],mouse={x:-999,y:-999};
+  let w,h,pts=[],m={x:-999,y:-999};
   function size(){w=cv.width=innerWidth;h=cv.height=innerHeight;
-    pts=Array.from({length:Math.min(90,Math.floor(w*h/16000))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,z:Math.random()*1.5+.5}))}
+    pts=Array.from({length:Math.min(80,Math.floor(w*h/18000))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,z:Math.random()*1.4+.5}))}
   size();addEventListener('resize',size);
-  addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});
-  function draw(){
+  addEventListener('pointermove',e=>{m.x=e.clientX;m.y=e.clientY});
+  (function draw(){
     ctx.clearRect(0,0,w,h);
-    pts.forEach(p=>{
-      p.x+=p.vx;p.y+=p.vy;
-      if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
-      ctx.beginPath();ctx.arc(p.x,p.y,p.z,0,6.283);ctx.fillStyle='rgba(160,180,255,.65)';ctx.fill();
-    });
+    pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.z,0,6.283);ctx.fillStyle='rgba(160,180,255,.55)';ctx.fill()});
     for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
       const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
-      if(d<130){ctx.strokeStyle=`rgba(124,92,255,${.22*(1-d/130)})`;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
-    }
-    pts.forEach(p=>{const d=Math.hypot(p.x-mouse.x,p.y-mouse.y);
-      if(d<160){ctx.strokeStyle=`rgba(34,211,238,${.4*(1-d/160)})`;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke()}});
+      if(d<120){ctx.strokeStyle=`rgba(124,92,255,${.2*(1-d/120)})`;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}
+    pts.forEach(p=>{const d=Math.hypot(p.x-m.x,p.y-m.y);
+      if(d<150){ctx.strokeStyle=`rgba(34,211,238,${.35*(1-d/150)})`;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(m.x,m.y);ctx.stroke()}});
     if(!reduce)requestAnimationFrame(draw);
-  }
-  draw();
+  })();
 })();
+
+/* ================= 3D GLOBE ================= */
+function Globe(cv,opt){
+  const ctx=cv.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2);
+  let W,R,yaw=.9,tiltX=.35,vel=opt.spin,drag=false,lx=0,t=0;
+  const dots=[],N=opt.dots;
+  for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),th=i*2.399963;dots.push([Math.cos(th)*r,y,Math.sin(th)*r])}
+  const ll=(lat,lon)=>{lat*=Math.PI/180;lon*=Math.PI/180;return[Math.cos(lat)*Math.sin(lon),Math.sin(lat),Math.cos(lat)*Math.cos(lon)]};
+  /* points: Germany (Baden), Lübeck, Nepal + world hubs */
+  const P={de:ll(49,8.4),lu:ll(53.9,10.7),np:ll(26.5,87.3),us:ll(40.7,-74),br:ll(-23.5,-46.6),za:ll(-26.2,28),au:ll(-33.9,151.2),cn:ll(31.2,121.5),ae:ll(25.2,55.3),in:ll(28.6,77.2)};
+  const arcs=[['de','np'],['de','us'],['de','br'],['de','za'],['de','cn'],['np','au'],['de','ae'],['np','in'],['lu','de']];
+  function fit(){const b=cv.getBoundingClientRect();W=Math.max(2,b.width);cv.width=W*dpr;cv.height=W*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);R=W*(opt.scale||.38)}
+  fit();addEventListener('resize',fit);
+  function rot(p){const cy=Math.cos(yaw),sy=Math.sin(yaw),ct=Math.cos(tiltX),st=Math.sin(tiltX);
+    let x=p[0]*cy+p[2]*sy,z=-p[0]*sy+p[2]*cy,y=p[1];
+    const y2=y*ct-z*st,z2=y*st+z*ct;return[x,y2,z2]}
+  function proj(p,k=1){const q=rot(p);return[W/2+q[0]*R*k,W/2-q[1]*R*k,q[2]]}
+  function frame(){
+    t+=.016;ctx.clearRect(0,0,W,W);
+    const g=ctx.createRadialGradient(W/2,W/2,R*.2,W/2,W/2,R*1.35);
+    g.addColorStop(0,'rgba(124,92,255,.22)');g.addColorStop(.7,'rgba(34,211,238,.07)');g.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(W/2,W/2,R*1.35,0,6.283);ctx.fill();
+    ctx.beginPath();ctx.arc(W/2,W/2,R,0,6.283);ctx.fillStyle='rgba(10,14,36,.55)';ctx.fill();
+    ctx.strokeStyle='rgba(124,92,255,.5)';ctx.lineWidth=1.2;ctx.stroke();
+    /* grid lines */
+    ctx.lineWidth=.6;
+    for(let lat=-60;lat<=60;lat+=30){ctx.beginPath();let on=false;
+      for(let lo=0;lo<=360;lo+=6){const p=ll(lat,lo),q=rot(p);if(q[2]>0){const s=proj(p);on?ctx.lineTo(s[0],s[1]):ctx.moveTo(s[0],s[1]);on=true}else on=false}
+      ctx.strokeStyle='rgba(120,150,255,.18)';ctx.stroke()}
+    for(let lo=0;lo<360;lo+=30){ctx.beginPath();let on=false;
+      for(let la=-90;la<=90;la+=6){const p=ll(la,lo),q=rot(p);if(q[2]>0){const s=proj(p);on?ctx.lineTo(s[0],s[1]):ctx.moveTo(s[0],s[1]);on=true}else on=false}
+      ctx.strokeStyle='rgba(120,150,255,.18)';ctx.stroke()}
+    /* dots */
+    for(const d of dots){const q=rot(d);if(q[2]>0){const a=.15+.6*q[2];ctx.fillStyle=`rgba(150,190,255,${a})`;
+      ctx.fillRect(W/2+q[0]*R,W/2-q[1]*R,1.3,1.3)}}
+    /* arcs */
+    arcs.forEach((ar,i)=>{const a=P[ar[0]],b=P[ar[1]];
+      const dot=a[0]*b[0]+a[1]*b[1]+a[2]*b[2],om=Math.acos(Math.max(-1,Math.min(1,dot))),so=Math.sin(om)||1;
+      ctx.beginPath();let on=false;const pts=[];
+      for(let k=0;k<=40;k++){const u=k/40,s1=Math.sin((1-u)*om)/so,s2=Math.sin(u*om)/so;
+        const v=[a[0]*s1+b[0]*s2,a[1]*s1+b[1]*s2,a[2]*s1+b[2]*s2],lift=1+.28*Math.sin(Math.PI*u)*Math.min(1,om/1.5);
+        const q=rot(v);pts.push([W/2+q[0]*R*lift,W/2-q[1]*R*lift,q[2]]);}
+      pts.forEach(s=>{if(s[2]>-.05){on?ctx.lineTo(s[0],s[1]):ctx.moveTo(s[0],s[1]);on=true}else on=false});
+      ctx.strokeStyle=i%2?'rgba(34,211,238,.75)':'rgba(255,95,162,.7)';ctx.lineWidth=1.2;ctx.stroke();
+      const pk=pts[Math.floor(((t*.35+i*.17)%1)*40)];if(pk&&pk[2]>0){ctx.beginPath();ctx.arc(pk[0],pk[1],2.2,0,6.283);ctx.fillStyle='#fff';ctx.fill()}
+    });
+    /* markers */
+    Object.keys(P).forEach(k=>{const s=proj(P[k]);if(s[2]>0){
+      const big=(k==='de'||k==='np'),pulse=(Math.sin(t*3+s[0])*.5+.5);
+      ctx.beginPath();ctx.arc(s[0],s[1],(big?4:2.6),0,6.283);ctx.fillStyle=big?'#22d3ee':'#b9a9ff';ctx.fill();
+      ctx.beginPath();ctx.arc(s[0],s[1],(big?6:4)+pulse*6,0,6.283);ctx.strokeStyle=`rgba(34,211,238,${.5*(1-pulse)})`;ctx.lineWidth=1;ctx.stroke()}});
+    if(!drag){yaw+=vel;if(Math.abs(vel)>opt.spin)vel*=.95}
+    if(!reduce||drag)requestAnimationFrame(frame);
+  }
+  if(opt.drag){
+    cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;cv.setPointerCapture(e.pointerId)});
+    cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;yaw+=dx*.008;vel=dx*.0012+opt.spin});
+    const up=()=>{drag=false};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  }
+  frame();
+}
+Globe(document.getElementById('g1'),{dots:700,spin:.0025,scale:.3});
+Globe(document.getElementById('g2'),{dots:1500,spin:.003,scale:.4,drag:true});
 </script>
 </body>
 </html>
-
