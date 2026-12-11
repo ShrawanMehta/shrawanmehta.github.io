@@ -1,2 +1,248 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Home - Shrawan Mehta</title><meta name="description" content="Shrawan Mehta: Supply Chain Compliance Manager, educator and AI enthusiast."><meta name="theme-color" content="#060914"><link rel="stylesheet" href="css/style.css"></head><body><header class="hero"><img class="ph" src="IMG_1095.png" alt="Shrawan Mehta"><h1>Shrawan Mehta</h1><p>PLM &amp; SC Quality Manager | Educator | AI Enthusiast</p><p>Making AI simple and practical, helping professionals master Microsoft Copilot, and guiding careers in the age of cloud and AI.</p><a class="btn" href="contact.html">Connect With Me</a><a class="btn o" href="about.html">Learn More</a></header><section class="wrap"><h2><span>About Me</span></h2><p class="sub">Passionate about empowering people through technology and education.</p><p style="color:var(--mu)">I am an educator, technology professional and AI enthusiast with a Master's degree in Biomedical Engineering (Universität zu Lübeck). I work as PLM &amp; SC Quality Manager at Medentika and help students, professionals and organisations use modern technology for productivity and innovation.</p><a class="btn" style="margin-left:0;background:var(--g);color:#fff!important" href="about.html">Read more</a></section><section class="wrap"><h2><span>Areas of Expertise</span></h2><p class="sub">Where I share knowledge and practical insights.</p><div class="grid"><div class="card"><h3>🤖 Artificial Intelligence</h3><p>AI fundamentals, machine learning, generative AI and prompt engineering.</p></div><div class="card"><h3>💼 Microsoft Copilot</h3><p>AI-driven workflows and smarter workplaces.</p></div><div class="card"><h3>☁️ Cloud Computing</h3><p>Azure, cloud architecture, automation and digital transformation.</p></div><div class="card"><h3>🚀 Career Growth</h3><p>Skills, certifications and personal branding.</p></div></div></section><section class="wrap"><h2><span>Latest Articles</span></h2><p class="sub">Knowledge sharing for a technology-driven world.</p><div class="grid"><div class="card"><h3>Getting Started with AI</h3><p>Fundamentals of AI, machine learning and generative technologies.</p></div><div class="card"><h3>Microsoft Copilot for Productivity</h3><p>Automate daily tasks and improve collaboration.</p></div><div class="card"><h3>Career Growth in the AI Era</h3><p>Skills, learning strategies and certifications that matter.</p></div></div><p><a class="btn" href="https://x.com/shrawanmehta0" target="_blank" rel="noopener">Follow me on X</a></p></section><script src="js/script.js"></script><script src="js/social.js"></script></body></html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home - Shrawan Mehta</title>
+<meta name="description" content="Shrawan Mehta: Supply Chain Compliance Manager, educator and AI enthusiast.">
+<meta name="theme-color" content="#060914">
+<style>
+:root{
+  --bg:#060914;--bg2:#0b1022;--tx:#eef1fb;--mu:#9aa4c4;
+  --a:#7c5cff;--b:#22d3ee;--c:#ff5fa2;
+  --g:linear-gradient(135deg,#7c5cff,#22d3ee);
+  --glass:rgba(255,255,255,.05);--line:rgba(255,255,255,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1200px 700px at 80% -10%,#1a1450 0%,transparent 60%),radial-gradient(900px 600px at -10% 30%,#0a2a45 0%,transparent 55%),var(--bg);
+  color:var(--tx);font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.65;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+a{color:inherit;text-decoration:none}
+
+/* NAV */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:6px;padding:6px;
+  background:rgba(10,14,32,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;max-width:94vw;overflow-x:auto}
+nav a{padding:8px 16px;border-radius:999px;font-size:.88rem;color:var(--mu);white-space:nowrap;transition:.25s}
+nav a:hover,nav a.on{color:#fff;background:rgba(124,92,255,.25)}
+
+/* HERO */
+.hero{position:relative;z-index:1;min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;
+  max-width:1200px;margin:0 auto;padding:120px 24px 60px}
+.eyebrow{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--glass);color:var(--b);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+.hero h1{font-size:clamp(2.6rem,6vw,4.8rem);line-height:1.05;margin:18px 0 14px;letter-spacing:-.02em}
+.hero h1 span{background:linear-gradient(90deg,#fff,#b9a9ff 45%,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:1.1rem;color:#cfd6f3;font-weight:600}
+.lead{color:var(--mu);max-width:560px;margin:14px 0 28px;font-size:1.05rem}
+.btn{display:inline-block;padding:13px 26px;border-radius:14px;font-weight:600;color:#fff;background:var(--g);margin:0 10px 10px 0;
+  box-shadow:0 10px 30px -8px rgba(124,92,255,.6);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 36px -8px rgba(34,211,238,.55)}
+.btn.o{background:transparent;border:1px solid var(--line);box-shadow:none;backdrop-filter:blur(8px)}
+.btn.o:hover{background:var(--glass)}
+
+/* 3D PROFILE STAGE */
+.stage{perspective:1100px;display:flex;justify-content:center}
+.tilt3d{position:relative;width:min(380px,82vw);aspect-ratio:4/5;transform-style:preserve-3d;transition:transform .15s ease-out;will-change:transform}
+.frame{position:absolute;inset:0;border-radius:28px;padding:3px;background:conic-gradient(from var(--ang,0deg),#7c5cff,#22d3ee,#ff5fa2,#7c5cff);
+  animation:spin 8s linear infinite;box-shadow:0 40px 80px -20px rgba(124,92,255,.55)}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--ang:360deg}}
+.frame .ph{width:100%;height:100%;object-fit:cover;border-radius:25px;display:block;background:#0b1022}
+.tilt3d .layer{position:absolute;transform-style:preserve-3d}
+.chip{padding:10px 16px;border-radius:16px;background:rgba(14,18,40,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--line);font-size:.85rem;font-weight:600;white-space:nowrap;box-shadow:0 20px 40px -15px rgba(0,0,0,.6)}
+.chip small{display:block;color:var(--mu);font-weight:500;font-size:.72rem}
+.c1{top:8%;left:-14%;transform:translateZ(90px);animation:fl 6s ease-in-out infinite}
+.c2{bottom:14%;right:-12%;transform:translateZ(120px);animation:fl 7s ease-in-out -2s infinite}
+.c3{bottom:-4%;left:6%;transform:translateZ(70px);animation:fl 5.5s ease-in-out -1s infinite}
+@keyframes fl{50%{translate:0 -12px}}
+
+/* SECTIONS */
+.wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:90px 24px}
+.wrap h2{font-size:clamp(1.8rem,3.6vw,2.6rem);letter-spacing:-.01em}
+.wrap h2 span{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mu);margin:8px 0 34px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:30px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.glass p{color:var(--mu)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat{text-align:center;padding:22px 10px;border-radius:20px;background:var(--glass);border:1px solid var(--line)}
+.stat b{display:block;font-size:2rem;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--mu);font-size:.82rem}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;perspective:1200px}
+.card{position:relative;padding:28px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
+  border:1px solid var(--line);transform-style:preserve-3d;transition:transform .15s ease-out,border-color .3s;overflow:hidden;will-change:transform}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),rgba(124,92,255,.28),transparent 60%);opacity:0;transition:opacity .3s}
+.card:hover{border-color:rgba(124,92,255,.6)}
+.card:hover::before{opacity:1}
+.card .ic{width:54px;height:54px;display:grid;place-items:center;font-size:1.6rem;border-radius:16px;background:var(--g);margin-bottom:16px;transform:translateZ(40px);box-shadow:0 14px 28px -10px rgba(124,92,255,.7)}
+.card h3{font-size:1.18rem;margin-bottom:8px;transform:translateZ(28px)}
+.card p{color:var(--mu);font-size:.95rem;transform:translateZ(18px)}
+.card .num{position:absolute;right:18px;top:10px;font-size:3.2rem;font-weight:800;color:rgba(255,255,255,.05)}
+
+.cta{text-align:center;padding:60px 30px;border-radius:32px;background:linear-gradient(135deg,rgba(124,92,255,.22),rgba(34,211,238,.14));border:1px solid var(--line)}
+.cta h2{margin-bottom:10px}
+.cta p{color:var(--mu);margin-bottom:24px}
+footer{position:relative;z-index:1;text-align:center;color:var(--mu);font-size:.85rem;padding:30px 20px 50px}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:100px;text-align:center}
+  .lead{margin-inline:auto}
+  .about{grid-template-columns:1fr}
+  .c1{left:-4%}.c2{right:-4%}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<nav>
+  <a href="#top" class="on">Home</a>
+  <a href="about.html">About</a>
+  <a href="#expertise">Expertise</a>
+  <a href="#articles">Articles</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<header class="hero" id="top">
+  <div>
+    <span class="eyebrow">Supply Chain Compliance · AI · Education</span>
+    <h1>Hi, I'm <span>Shrawan Mehta</span></h1>
+    <p class="role">PLM &amp; SC Quality Manager &nbsp;|&nbsp; Educator &nbsp;|&nbsp; AI Enthusiast</p>
+    <p class="lead">Making AI simple and practical, helping professionals master Microsoft Copilot, and guiding careers in the age of cloud and AI.</p>
+    <a class="btn" href="contact.html">Connect With Me</a>
+    <a class="btn o" href="about.html">Learn More</a>
+  </div>
+
+  <div class="stage">
+    <div class="tilt3d" id="tilt">
+      <div class="frame"><img class="ph" src="IMG_1095.png" alt="Shrawan Mehta"></div>
+      <div class="layer chip c1">🤖 Artificial Intelligence<small>Practical &amp; hands-on</small></div>
+      <div class="layer chip c2">🧬 M.Sc. Biomedical Eng.<small>Universität zu Lübeck</small></div>
+      <div class="layer chip c3">🎓 Educator<small>Students &amp; professionals</small></div>
+    </div>
+  </div>
+</header>
+
+<section class="wrap" id="about">
+  <div class="rv">
+    <h2><span>About Me</span></h2>
+    <p class="sub">Passionate about empowering people through technology and education.</p>
+  </div>
+  <div class="about">
+    <div class="glass rv">
+      <p>I am an educator, technology professional and AI enthusiast with a Master's degree in Biomedical Engineering (Universität zu Lübeck). I work as PLM &amp; SC Quality Manager at Medentika and help students, professionals and organisations use modern technology for productivity and innovation.</p>
+      <p style="margin-top:22px"><a class="btn" href="about.html">Read more</a></p>
+    </div>
+    <div class="stats rv">
+      <div class="stat"><b>M.Sc.</b><span>Biomedical Engineering</span></div>
+      <div class="stat"><b>PLM</b><span>&amp; SC Quality</span></div>
+      <div class="stat"><b>AI</b><span>Copilot &amp; Cloud</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="expertise">
+  <div class="rv">
+    <h2><span>Areas of Expertise</span></h2>
+    <p class="sub">Where I share knowledge and practical insights.</p>
+  </div>
+  <div class="grid">
+    <div class="card rv"><span class="num">01</span><div class="ic">🤖</div><h3>Artificial Intelligence</h3><p>AI fundamentals, machine learning, generative AI and prompt engineering.</p></div>
+    <div class="card rv"><span class="num">02</span><div class="ic">✨</div><h3>Microsoft Copilot</h3><p>AI-driven workflows and smarter workplaces.</p></div>
+    <div class="card rv"><span class="num">03</span><div class="ic">☁️</div><h3>Cloud Computing</h3><p>Azure, cloud architecture, automation and digital transformation.</p></div>
+    <div class="card rv"><span class="num">04</span><div class="ic">🚀</div><h3>Career Growth</h3><p>Skills, certifications and personal branding.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="articles">
+  <div class="rv">
+    <h2><span>Latest Articles</span></h2>
+    <p class="sub">Knowledge sharing for a technology-driven world.</p>
+  </div>
+  <div class="grid">
+    <div class="card rv"><div class="ic">💡</div><h3>Getting Started with AI</h3><p>Fundamentals of AI, machine learning and generative technologies.</p></div>
+    <div class="card rv"><div class="ic">⚙️</div><h3>Microsoft Copilot for Productivity</h3><p>Automate daily tasks and improve collaboration.</p></div>
+    <div class="card rv"><div class="ic">📈</div><h3>Career Growth in the AI Era</h3><p>Skills, learning strategies and certifications that matter.</p></div>
+  </div>
+  <p class="rv" style="margin-top:30px"><a class="btn" href="https://x.com/shrawanmehta0" target="_blank" rel="noopener">Follow me on X</a></p>
+</section>
+
+<section class="wrap">
+  <div class="cta rv">
+    <h2><span>Let's build something together</span></h2>
+    <p>Questions about AI, Copilot or your next career step? I'd love to hear from you.</p>
+    <a class="btn" href="contact.html">Get in Touch</a>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Shrawan Mehta · shrawanmehta.com</footer>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* Scroll reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+
+/* 3D tilt (profile + cards) */
+function tilt(el,max,scale){
+  el.addEventListener('pointermove',e=>{
+    if(reduce||e.pointerType==='touch')return;
+    const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    el.style.transform=`rotateY(${(x-.5)*max*2}deg) rotateX(${(.5-y)*max*2}deg) scale(${scale})`;
+    el.style.setProperty('--mx',x*100+'%');el.style.setProperty('--my',y*100+'%');
+  });
+  el.addEventListener('pointerleave',()=>{el.style.transform=''});
+}
+tilt(document.getElementById('tilt'),14,1.02);
+document.querySelectorAll('.card').forEach(c=>tilt(c,9,1.03));
+
+/* Nav highlight */
+const secs=[...document.querySelectorAll('section[id],header[id]')],links=[...document.querySelectorAll('nav a[href^="#"]')];
+addEventListener('scroll',()=>{
+  let cur='top';secs.forEach(s=>{if(scrollY>=s.offsetTop-200)cur=s.id});
+  links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+},{passive:true});
+
+/* Particle network background */
+(()=>{
+  const cv=document.getElementById('bg'),ctx=cv.getContext('2d');
+  let w,h,pts=[],mouse={x:-999,y:-999};
+  function size(){w=cv.width=innerWidth;h=cv.height=innerHeight;
+    pts=Array.from({length:Math.min(90,Math.floor(w*h/16000))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,z:Math.random()*1.5+.5}))}
+  size();addEventListener('resize',size);
+  addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    pts.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.z,0,6.283);ctx.fillStyle='rgba(160,180,255,.65)';ctx.fill();
+    });
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){
+      const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<130){ctx.strokeStyle=`rgba(124,92,255,${.22*(1-d/130)})`;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
+    }
+    pts.forEach(p=>{const d=Math.hypot(p.x-mouse.x,p.y-mouse.y);
+      if(d<160){ctx.strokeStyle=`rgba(34,211,238,${.4*(1-d/160)})`;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke()}});
+    if(!reduce)requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>
 
