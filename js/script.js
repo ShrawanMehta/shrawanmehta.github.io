@@ -1,4 +1,4 @@
-const pages=[["index.html","Home"],["about.html","About"],["experience.html","Experience"],["publications.html","Publications"],["blog.html","Blog"],["contact.html","Contact"]];
+const pages=[["index.html","Home"],["Education.html","Education"],["publications.html","Publications"],["blog.html","Blog"],["about.html","About"],["contact.html","Contact"]];
 const cur=location.pathname.split('/').pop()||'index.html';
 document.body.insertAdjacentHTML('afterbegin',`<nav><a class="logo" href="index.html">Shrawan<span>Mehta</span></a><div class="nl">${pages.map(([u,n])=>`<a href="${u}" class="${u==cur?'on':''}">${n}</a>`).join('')}</div><div><button class="ib" id="mu" aria-label="Music">🎵</button> <button class="ib" id="th" aria-label="Theme">🌙</button></div></nav>`);
 document.body.insertAdjacentHTML('beforeend',`<footer>© ${new Date().getFullYear()} Shrawan Mehta · PLM & SC Quality Manager · Educator · AI Enthusiast</footer>`);
