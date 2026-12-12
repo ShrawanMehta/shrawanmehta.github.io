@@ -13,6 +13,27 @@
 
   /* English text -> [de, fr, es, it, ne, hi, zh, ar, pt] */
   var D = {
+    'Highlights': ['Auf einen Blick'],
+    'Published research paper': ['Veröffentlichte Forschungsarbeit'],
+    'Engineering degrees': ['Ingenieurabschlüsse'],
+    'Website languages': ['Sprachen der Website'],
+    'Featured Publication': ['Ausgewählte Publikation'],
+    'Focus Areas': ['Schwerpunkte'],
+    'Learning Materials': ['Lernmaterialien'],
+    'Materials coming soon.': ['Materialien folgen in Kürze.'],
+    'Account': ['Konto'],
+    'Password': ['Passwort'],
+    'Mobile number': ['Mobilnummer'],
+    'Code': ['Code'],
+    'Log in': ['Anmelden'],
+    'Sign up': ['Registrieren'],
+    'Send SMS code': ['SMS-Code senden'],
+    'Verify code': ['Code bestätigen'],
+    'Forgot password': ['Passwort vergessen'],
+    'Save new password': ['Neues Passwort speichern'],
+    'Log out': ['Abmelden'],
+    'Your materials': ['Deine Materialien'],
+    'Sign in for MFA, language, quality, regulatory and professional development materials.': ['Melde dich an für Materialien zu MFA, Sprachen, Qualität, Regulatorik und Weiterbildung.'],
     'PLM & SC Quality Manager | Educator | AI Enthusiast': [
       'PLM- & SC-Qualitätsmanager | Dozent | KI-Enthusiast',
       "Responsable Qualité PLM & SC | Formateur | Passionné d'IA",

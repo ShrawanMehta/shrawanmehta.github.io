@@ -29,7 +29,7 @@ function apply(l){const d=D[l]||D.en;document.documentElement.dir=d.rtl?'rtl':'l
  document.querySelectorAll('.nl a').forEach((a,i)=>a.textContent=d.nav[i]);
  document.querySelectorAll('.soc a,.socf a').forEach(a=>{const t=d.f+' '+a.dataset.n;a.title=t;a.setAttribute('aria-label',t)});
  const m=document.getElementById('fme');if(m)m.textContent=d.me;
- window.smLangCur=l;document.dispatchEvent(new CustomEvent('smlang',{detail:l}));try{localStorage.setItem('lang',l)}catch(e){}}
-let l='en';try{l=localStorage.getItem('lang')||((navigator.language||'en').slice(0,2))}catch(e){}
+ window.smLangCur=l;document.dispatchEvent(new CustomEvent('smlang',{detail:l}));try{sessionStorage.setItem('lang',l)}catch(e){}}
+let l='en';try{l=sessionStorage.getItem('lang')||'en'}catch(e){}
 if(!D[l])l='en';sel.onchange=()=>apply(sel.value);apply(l);
 })();
