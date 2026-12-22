@@ -1,0 +1,12 @@
+<svg xmlns=„http://www.w3.org/2000/svg“
+     width=„64“ height=„64“ viewBox=„0 0 64 64“>
+  <defs>
+    <clipPath id=„oval“>
+      <ellipse cx=„32“ cy=„32“ rx=„24“ ry=„30“/>
+    </clipPath>
+  </defs>
+  <image href=„/IMG_1095.png“
+         x=„8“ y=„2“ width=„48“ height=„60“
+         preserveAspectRatio=„xMidYMid slice“
+         clip-path=„url(#oval)“/>
+</svg>
